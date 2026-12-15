@@ -16,8 +16,6 @@ local StarterGui = game:GetService("StarterGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local LocalPlayer = Players.LocalPlayer
-(LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()):WaitForChild("HumanoidRootPart")
-
 local playerGui = LocalPlayer:WaitForChild("PlayerGui")
 
 -- ===== COLORS =====
@@ -131,7 +129,7 @@ end
 
 -- ===== SPAM LOGIC =====
 local function startRemoteSpam()
-  if state.remoteThread then task.cancel(state.remoteThread) end
+  if state.remoteThread then pcall(function() task.cancel(state.remoteThread) end) end
   state.remoteThread = task.spawn(function()
     while state.remoteSpam do
       local delay = 1 / state.spamRate
@@ -161,7 +159,7 @@ local function startRemoteSpam()
 end
 
 local function startTouchClickSpam()
-  if state.touchThread then task.cancel(state.touchThread) end
+  if state.touchThread then pcall(function() task.cancel(state.touchThread) end) end
   state.touchThread = task.spawn(function()
     while state.touchClickSpam do
       local delay = 1 / state.spamRate
